@@ -67,6 +67,7 @@ noto-fonts-emoji
 ttf-liberation
 ttf-dejavu
 ttf-meslo-nerd
+ttf-opensans
 
 # Shell / terminal conveniences
 fish
