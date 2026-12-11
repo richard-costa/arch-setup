@@ -1,0 +1,22 @@
+# Optional emulator frontend and curated cores (not installed by default).
+retroarch
+retroarch-assets-ozone
+libretro-core-info
+
+# Sony
+libretro-beetle-psx-hw
+libretro-ppsspp
+
+# Sega
+libretro-flycast
+libretro-kronos
+libretro-genesis-plus-gx
+
+# Nintendo
+libretro-mesen
+libretro-snes9x
+libretro-mupen64plus-next
+libretro-gambatte
+libretro-mgba
+libretro-melonds
+libretro-dolphin

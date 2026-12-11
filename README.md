@@ -40,6 +40,37 @@ sudo pacman -Syu --needed retroarch retroarch-assets-ozone libretro-core-info li
 retroarch
 ```
 
+To install the full recommended multi-console selection instead (PS1, PSP, Dreamcast, Saturn, Sega MD/CD/MS/GG, NES, SNES, N64, GB/GBC, GBA, DS and GameCube/Wii), run from the checkout:
+
+```bash
+bash install/retroarch.sh
+```
+
+The [optional RetroArch package manifest](packages/retroarch.txt) is separate from the normal desktop bootstrap. To install only selected cores, use Pacman directly:
+
+```bash
+sudo pacman -Syu --needed \
+    libretro-beetle-psx-hw \
+    libretro-ppsspp \
+    libretro-flycast \
+    libretro-kronos \
+    libretro-genesis-plus-gx \
+    libretro-mesen \
+    libretro-snes9x \
+    libretro-mupen64plus-next \
+    libretro-gambatte \
+    libretro-mgba \
+    libretro-melonds \
+    libretro-dolphin
+```
+
+`libretro-play` (PS2) and `libretro-mame` (arcade) are optional separately; dedicated PCSX2 is preferred for PS2. List the available and installed cores with:
+
+```bash
+pacman -Sg libretro
+pacman -Q | grep '^libretro-'
+```
+
 The existing desktop packages provide `vulkan-radeon` and `bluez`; bootstrap enables Bluetooth. Install `bluez-utils` (also in extras) for CLI pairing if necessary.
 
 - Pair the controller in Noctalia (SHARE + PS); RetroArch: Settings → Input → RetroPad Binds → Port 1 Controls → Wireless Controller (Device Index). Keep `udev`, save the controller profile after mapping.
