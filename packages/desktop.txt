@@ -100,6 +100,8 @@ tokei
 cloc
 # Python project/environment manager (outside project virtual environments).
 uv
+# Isolated Python CLI applications (e.g. editable ROM Atlas install).
+python-pipx
 
 # DBeaver needs a Java runtime; declaring one avoids an interactive provider
 # choice during the bootstrap.

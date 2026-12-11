@@ -38,3 +38,7 @@ mupdf-tools
 # Shell convenience
 # tldr <command> gives shorter examples than a full man page.
 tealdeer
+
+# Optional ROM Atlas tools: selective transfers and CHD verification.
+aria2
+mame-tools

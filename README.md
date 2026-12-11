@@ -27,6 +27,10 @@ bash install/extras.sh
 sudo tailscale up  # optional authentication
 ```
 
+## Python command-line applications
+
+The desktop package list includes `uv` and `python-pipx`. Fish already adds `~/.local/bin` to PATH. For installing a local Python project as a command (such as ROM Atlas), see the [Python CLI guide](https://github.com/richard-costa/llm-wiki/blob/main/topics/programming/python/python-cli-with-pipx.md). Optional extras include `aria2` and `mame-tools` (provides `chdman`) for selective transfers and CHD verification; `libarchive` is already a Pacman dependency.
+
 ## Optional RetroArch
 
 For retro gaming on the Ryzen 7 3700U / Vega 10 workstation with the 2560×1080 display and DualShock 4:
