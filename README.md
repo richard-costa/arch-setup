@@ -27,6 +27,24 @@ bash install/extras.sh
 sudo tailscale up  # optional authentication
 ```
 
+## Optional RetroArch
+
+For retro gaming on the Ryzen 7 3700U / Vega 10 workstation with the 2560×1080 display and DualShock 4:
+
+```bash
+sudo pacman -Syu --needed retroarch retroarch-assets-ozone libretro-core-info libretro-beetle-psx-hw
+retroarch
+```
+
+The existing desktop packages provide `vulkan-radeon` and `bluez`; bootstrap enables Bluetooth. Install `bluez-utils` (also in extras) for CLI pairing if necessary.
+
+- Pair the controller in Noctalia (SHARE + PS); RetroArch: Settings → Input → RetroPad Binds → Port 1 Controls → Wireless Controller (Device Index). Keep `udev`, save the controller profile after mapping.
+- Settings → Drivers → Video: prefer Vulkan, save and restart. Start with Core Provided aspect ratio; optionally use 3:2 or 16:10 for less empty space (stretches 4:3 content).
+- PS1: load Beetle PSX HW and a `.cue` or `.chd` from your own games. Set System/BIOS to `~/.config/retroarch/system` and keep BIOS/game files outside the repository.
+- Save through Main Menu → Configuration File → Save Current Configuration.
+
+See the [RetroArch guide](https://github.com/richard-costa/llm-wiki/blob/main/topics/linux/retroarch.md) for controller bindings, BIOS requirements, graphics/core settings, troubleshooting and additional console cores.
+
 ## Dotfiles and first-run preferences
 
 [GNU Stow deployment](install/dotfiles.sh) links Niri, Fish, Kitty, Noctalia, Yazi, and PipeWire configuration and applies GTK appearance through `gsettings`. First-run preferences are copied only when the destination is absent.
