@@ -27,6 +27,22 @@ bash install/extras.sh
 sudo tailscale up  # optional authentication
 ```
 
+## Codex CLI and ChatGPT desktop
+
+Bootstrap installs Node.js and npm through Pacman, configures the user-level npm prefix at `~/.npm-global`, adds its `bin` directory to Fish, and installs Codex CLI without sudo.
+
+To install the official ChatGPT desktop app as well, run from the checkout:
+
+```bash
+bash install/codex.sh
+```
+
+The script also installs Codex CLI if missing. The official desktop installer adds OpenAI's signed Pacman repository and prompts for a full system upgrade; this step is intentionally separate from the core bootstrap. If ChatGPT is already installed, the script skips its installer. Sign in manually after installation.
+
+Update the official desktop package with `sudo pacman -Syu` and the npm CLI with `npm install -g @openai/codex@latest`.
+
+See the [npm, Codex and ChatGPT guide](https://github.com/richard-costa/llm-wiki/blob/main/topics/linux/nodejs-npm-codex.md) and [official Linux app installation instructions](https://learn.chatgpt.com/docs/linux/linux-app).
+
 ## Python command-line applications
 
 The desktop package list includes `uv` and `python-pipx`. Fish already adds `~/.local/bin` to PATH. For installing a local Python project as a command (such as ROM Atlas), see the [Python CLI guide](https://github.com/richard-costa/llm-wiki/blob/main/topics/programming/python/python-cli-with-pipx.md). Optional extras include `aria2` and `mame-tools` (provides `chdman`) for selective transfers and CHD verification; `libarchive` is already a Pacman dependency.
