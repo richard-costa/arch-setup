@@ -22,7 +22,7 @@ set -gx EDITOR micro
 set -gx VISUAL micro
 
 # Common user executable locations.
-fish_add_path ~/.local/bin ~/.cargo/bin
+fish_add_path ~/.local/bin ~/.cargo/bin ~/.npm-global/bin
 
 # Smart directory jumping for interactive shells.
 if status is-interactive; and type -q zoxide
