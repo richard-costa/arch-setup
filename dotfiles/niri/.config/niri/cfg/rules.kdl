@@ -12,6 +12,26 @@ window-rule {
     }
 }
 
+// Disable compositor borders, focus rings, and blur on GTK portal dialogs
+// to avoid visual artifacts around their transparent window margins.
+window-rule {
+    match app-id="^Xdg-desktop-portal-gtk$"
+
+    focus-ring {
+        off
+    }
+
+    border {
+        off
+    }
+
+    draw-border-with-background false
+
+    background-effect {
+        blur false
+    }
+}
+
 window-rule {
     match app-id="dev.noctalia.Noctalia"
     open-floating true
