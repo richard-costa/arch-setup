@@ -14,6 +14,10 @@ bash "$ROOT/install/desktop.sh"
 # Install AUR packages, bootstrapping yay automatically when needed.
 bash "$ROOT/install/aur.sh"
 
+# Install Codex CLI as the normal user. The desktop app is a separate step
+# because its official installer configures a third-party repository.
+bash "$ROOT/install/codex.sh" --cli-only
+
 # Install curated VS Code extensions now that visual-studio-code-bin is present.
 bash "$ROOT/install/vscode.sh"
 
