@@ -92,6 +92,8 @@ yazi
 tree
 
 # Development / databases
+nodejs
+npm
 # Architecture and ER diagrams
 drawio-desktop
 
