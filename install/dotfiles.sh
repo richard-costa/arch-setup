@@ -36,6 +36,24 @@ else
     dbus-run-session -- bash -c "$(declare -f set_gsettings); set_gsettings"
 fi
 
+# Seed the working Niri file picker and GTK3 base appearance. Preserve existing
+# user preferences and Noctalia-generated gtk.css/noctalia.css files.
+seed_config() {
+    local seed="$1"
+    local destination="$2"
+    if [[ ! -e "$destination" && ! -L "$destination" ]]; then
+        mkdir -p "$(dirname "$destination")"
+        cp "$ROOT/defaults/$seed" "$destination"
+        echo "Seeded $destination."
+    else
+        echo "Existing $destination found; leaving it unchanged."
+    fi
+}
+
+CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+seed_config niri-portals.conf "$CONFIG_HOME/xdg-desktop-portal/niri-portals.conf"
+seed_config gtk3-settings.ini "$CONFIG_HOME/gtk-3.0/settings.ini"
+
 # Seed qt6ct fonts only when there is no existing qt6ct configuration. The
 # Noctalia KColorScheme itself is selected later in qt6ct and should remain
 # user-editable after first boot.
