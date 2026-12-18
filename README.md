@@ -102,9 +102,25 @@ See the [RetroArch guide](https://github.com/richard-costa/llm-wiki/blob/main/to
 
 | Seed in `defaults/` | Default destination |
 |---|---|
+| `niri-portals.conf` | `~/.config/xdg-desktop-portal/niri-portals.conf` |
+| `gtk3-settings.ini` | `~/.config/gtk-3.0/settings.ini` |
 | `noctalia-settings.toml` | `~/.local/state/noctalia/settings.toml` |
 | `qt6ct.conf` | `~/.config/qt6ct/qt6ct.conf` |
 | `fastfetch-config.jsonc` | `~/.config/fastfetch/config.jsonc` |
+
+### GTK file picker
+
+The Niri portal seed selects GTK for file/folder dialogs, avoiding a confirmed Nautilus crash when ChatGPT requests a project folder. Nautilus remains the file manager; other portal preferences are preserved in the seed. The GTK3 seed provides the dark base theme, and Niri has a window rule to avoid blur and outlines around GTK dialog margins. Noctalia still owns generated wallpaper-derived colors.
+
+On an existing session, after deploying the seeds (existing files are not overwritten), close open portal dialogs and run:
+
+```bash
+systemctl --user restart xdg-desktop-portal-gtk.service
+systemctl --user restart xdg-desktop-portal.service
+niri validate
+```
+
+See [the troubleshooting guide](https://github.com/richard-costa/llm-wiki/blob/main/topics/linux/nodejs-npm-codex.md) for merging the override into an existing configuration. Rename the Firefox ChatGPT PWA through its extension if both launcher entries have the same name.
 
 ## Wallpaper media
 
