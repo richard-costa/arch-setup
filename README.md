@@ -31,6 +31,21 @@ sudo tailscale up  # optional authentication
 
 Bootstrap installs Node.js and npm through Pacman and sets the npm prefix to `~/.npm-global`. Fish adds `~/.npm-global/bin` to PATH.
 
+## Optional Oh My Pi
+
+From this checkout, run as your normal user:
+
+```bash
+bash install/oh-my-pi.sh
+omp
+```
+
+The script uses the [upstream installer](https://github.com/can1357/oh-my-pi#install) for `~/.local/bin/omp` and skips an existing executable. If Fish cannot find it, run `fish_add_path ~/.local/bin`.
+
+In the wizard choose **OpenAI → ChatGPT Plus/Pro (Codex Subscription)** and sign in through the browser. Keep credentials and session data out of Git. Start `omp` in the project directory. Launching from `~` deliberately starts in `/tmp`.
+
+See [Oh My Pi on Arch](https://github.com/richard-costa/llm-wiki/blob/main/topics/linux/oh-my-pi.md) for preferences, session cleanup and migration from the old CLI.
+
 ## Optional ChatGPT desktop
 
 Run `bash install/chatgpt.sh` after bootstrap. The [official installer](https://learn.chatgpt.com/docs/linux/linux-app) adds OpenAI's signed Pacman repository and prompts for a full system upgrade. Sign in manually and update with `sudo pacman -Syu`.
