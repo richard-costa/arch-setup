@@ -27,21 +27,13 @@ bash install/extras.sh
 sudo tailscale up  # optional authentication
 ```
 
-## Codex CLI and ChatGPT desktop
+## Node.js and npm
 
-Bootstrap installs Node.js and npm through Pacman, configures the user-level npm prefix at `~/.npm-global`, adds its `bin` directory to Fish, and installs Codex CLI without sudo.
+Bootstrap installs Node.js and npm through Pacman and sets the npm prefix to `~/.npm-global`. Fish adds `~/.npm-global/bin` to PATH.
 
-To install the official ChatGPT desktop app as well, run from the checkout:
+## Optional ChatGPT desktop
 
-```bash
-bash install/codex.sh
-```
-
-The script also installs Codex CLI if missing. The official desktop installer adds OpenAI's signed Pacman repository and prompts for a full system upgrade; this step is intentionally separate from the core bootstrap. If ChatGPT is already installed, the script skips its installer. Sign in manually after installation.
-
-Update the official desktop package with `sudo pacman -Syu` and the npm CLI with `npm install -g @openai/codex@latest`.
-
-See the [npm, Codex and ChatGPT guide](https://github.com/richard-costa/llm-wiki/blob/main/topics/linux/nodejs-npm-codex.md) and [official Linux app installation instructions](https://learn.chatgpt.com/docs/linux/linux-app).
+Run `bash install/chatgpt.sh` after bootstrap. The [official installer](https://learn.chatgpt.com/docs/linux/linux-app) adds OpenAI's signed Pacman repository and prompts for a full system upgrade. Sign in manually and update with `sudo pacman -Syu`.
 
 ## Python command-line applications
 
@@ -120,7 +112,7 @@ systemctl --user restart xdg-desktop-portal.service
 niri validate
 ```
 
-See [the troubleshooting guide](https://github.com/richard-costa/llm-wiki/blob/main/topics/linux/nodejs-npm-codex.md) for merging the override into an existing configuration. Rename the Firefox ChatGPT PWA through its extension if both launcher entries have the same name.
+Rename the Firefox ChatGPT PWA through its extension if both launcher entries have the same name.
 
 ## Wallpaper media
 
