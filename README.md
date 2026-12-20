@@ -46,6 +46,46 @@ In the wizard choose **OpenAI → ChatGPT Plus/Pro (Codex Subscription)** and si
 
 See [Oh My Pi on Arch](https://github.com/richard-costa/llm-wiki/blob/main/topics/linux/oh-my-pi.md) for preferences, session cleanup and migration from the old CLI.
 
+### Google Drive MCP (optional)
+
+This grants read access across the account's Drive, including outside the project folder. Enable it only if that scope is appropriate.
+
+Open [Google's personal setup](https://console.cloud.google.com/auth/overview/personal?apis=ws%2Cwsmcp%2Ctasksmcp&clientType=web&isAgent=true). Create a project such as `omp` or select an existing personal-mode project. Choose **Web application**, name the client `omp-drive`, and add `http://localhost:3000/callback` under **Authorized redirect URIs**. Select **Use this client for an AI-powered agent**, review the terms and continue. Save the client ID and secret locally.
+
+In Fish, open the default profile's configuration as your normal user.
+
+```fish
+mkdir -p ~/.omp/agent
+touch ~/.omp/agent/mcp.json
+chmod 600 ~/.omp/agent/mcp.json
+micro ~/.omp/agent/mcp.json
+```
+
+For an empty file, use the example below. Otherwise, merge just the `drive` entry into `mcpServers`. Replace both placeholders locally. Keep this file out of Git.
+
+```json
+{
+  "mcpServers": {
+    "drive": {
+      "type": "http",
+      "url": "https://drivemcp.googleapis.com/mcp/v1",
+      "oauth": {
+        "clientId": "YOUR_CLIENT_ID",
+        "clientSecret": "YOUR_CLIENT_SECRET",
+        "redirectUri": "http://localhost:3000/callback",
+        "scope": "https://www.googleapis.com/auth/drive.readonly offline_access"
+      }
+    }
+  }
+}
+```
+
+Start or restart `omp` in your project directory. Run `/mcp reauth drive` inside OMP and complete browser authorization. Test with a known folder and file, substituting their names below.
+
+> Using only the Drive MCP, list the top-level files in "Example folder" and summarize its README.md. Stay inside that folder and make no changes.
+
+See [Google's Drive MCP guide](https://developers.google.com/workspace/drive/api/guides/configure-mcp-server) and [OMP's MCP configuration](https://github.com/can1357/oh-my-pi/blob/main/docs/mcp-config.md).
+
 ## Optional ChatGPT desktop
 
 Run `bash install/chatgpt.sh` after bootstrap. The [official installer](https://learn.chatgpt.com/docs/linux/linux-app) adds OpenAI's signed Pacman repository and prompts for a full system upgrade. Sign in manually and update with `sudo pacman -Syu`.
