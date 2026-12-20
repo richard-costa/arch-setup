@@ -4,6 +4,7 @@ amd-ucode
 linux-firmware
 base-devel
 git
+github-cli
 git-lfs
 man-db
 man-pages
