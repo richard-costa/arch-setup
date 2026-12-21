@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Set workstation-wide user defaults for opening common text files.
+# Set workstation-wide user defaults for opening common files and web links.
 #
 # KWrite is the lightweight graphical editor for plain/empty files.
 # Typora is the default Markdown editor. Micro remains EDITOR/VISUAL in Fish.
@@ -47,6 +47,27 @@ if [[ -n "$typora_desktop" ]]; then
     set_default "$typora_desktop" text/markdown text/x-markdown
 else
     echo "warning: Typora desktop entry not found; skipping Markdown defaults." >&2
+fi
+
+# Restore the preferred browser and office handlers, including every ordinary
+# MIME type advertised by ChatGPT on the workstation.
+if desktop_exists firefox.desktop; then
+    set_default firefox.desktop x-scheme-handler/http x-scheme-handler/https text/html
+else
+    echo "warning: Firefox desktop entry not found; skipping browser defaults." >&2
+fi
+
+if desktop_exists onlyoffice-desktopeditors.desktop; then
+    set_default onlyoffice-desktopeditors.desktop \
+        text/csv text/tab-separated-values \
+        application/vnd.openxmlformats-officedocument.wordprocessingml.document \
+        application/vnd.openxmlformats-officedocument.presentationml.presentation \
+        application/vnd.ms-excel \
+        application/vnd.ms-excel.sheet.macroEnabled.12 \
+        application/vnd.openxmlformats-officedocument.spreadsheetml.sheet \
+        application/msword application/vnd.ms-powerpoint
+else
+    echo "warning: ONLYOFFICE desktop entry not found; skipping office defaults." >&2
 fi
 
 # Use Nautilus's Exec command instead of D-Bus activation, so launching Files
