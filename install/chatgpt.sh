@@ -40,3 +40,18 @@ else
 fi
 update-desktop-database "$applications_dir"
 xdg-mime default chatgpt.desktop x-scheme-handler/codex
+
+# Explicit defaults are necessary: MIME fallback may still select the system
+# entry even after the user override has been restricted.
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+bash "$script_dir/default-apps.sh"
+
+# Audit all types advertised by the installed package, including new ones
+# introduced by future updates. Do not guess a replacement for unknown types.
+while IFS= read -r mime; do
+    [[ -n "$mime" && "$mime" != x-scheme-handler/codex ]] || continue
+    handler="$(xdg-mime query default "$mime")"
+    if [[ "$handler" == chatgpt.desktop || -z "$handler" ]]; then
+        echo "warning: review default for $mime (currently ${handler:-unset})." >&2
+    fi
+done < <(sed -n 's/^MimeType=//p' "$source_desktop" | tr ';' '\n')
