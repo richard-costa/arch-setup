@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+  <action>
+    <icon>utilities-terminal</icon>
+    <name>Open Terminal Here</name>
+    <unique-id>1798050000000000-1</unique-id>
+    <command>kitty --directory %f</command>
+    <description>Open Kitty in this folder</description>
+    <patterns>*</patterns>
+    <directories/>
+  </action>
+</actions>

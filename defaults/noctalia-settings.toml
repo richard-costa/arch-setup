@@ -33,7 +33,7 @@ wallpaper_scheme = "m3-tonal-spot"
 enable_builtin_templates = true
 enable_community_templates = true
 builtin_ids = [ "btop", "gtk3", "gtk4", "kcolorscheme", "qt", "kitty", "niri" ]
-community_ids = [ "pywalfox", "obsidian", "vscode", "fastfetch", "yazi" ]
+community_ids = [ "pywalfox", "obsidian", "vscode", "fastfetch", "yazi", "thunar" ]
 
 [wallpaper]
 directory = "@HOME@/Pictures/Wallpapers"

@@ -70,6 +70,13 @@ else
     echo "warning: ONLYOFFICE desktop entry not found; skipping office defaults." >&2
 fi
 
+if desktop_exists thunar.desktop; then
+    set_default thunar.desktop inode/directory
+else
+    echo "warning: Thunar desktop entry not found; leaving the directory default unchanged." >&2
+fi
+
+# Keep the existing Nautilus launcher override for the fallback file manager.
 # Use Nautilus's Exec command instead of D-Bus activation, so launching Files
 # from Noctalia opens a fresh window on the current workspace.
 nautilus_desktop="/usr/share/applications/org.gnome.Nautilus.desktop"

@@ -17,7 +17,7 @@ cd "$ROOT/dotfiles"
 
 stow --restow --no-folding --target="$HOME" niri fish kitty noctalia yazi pipewire
 
-# Nautilus and other GTK apps read these appearance settings from GNOME
+# Thunar, Nautilus and other GTK apps read these appearance settings from GNOME
 # interface preferences. The bootstrap normally runs from a TTY, so create a
 # temporary D-Bus session when there is no existing graphical session bus.
 set_gsettings() {
@@ -53,6 +53,11 @@ seed_config() {
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 seed_config niri-portals.conf "$CONFIG_HOME/xdg-desktop-portal/niri-portals.conf"
 seed_config gtk3-settings.ini "$CONFIG_HOME/gtk-3.0/settings.ini"
+
+# Seed Thunar before its first launch; keep user-managed preferences and
+# custom actions editable rather than linking them with Stow.
+seed_config thunar.xml "$CONFIG_HOME/xfce4/xfconf/xfce-perchannel-xml/thunar.xml"
+seed_config thunar-uca.xml "$CONFIG_HOME/Thunar/uca.xml"
 
 # Seed qt6ct fonts only when there is no existing qt6ct configuration. The
 # Noctalia KColorScheme itself is selected later in qt6ct and should remain

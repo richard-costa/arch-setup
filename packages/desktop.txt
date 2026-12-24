@@ -26,9 +26,13 @@ power-profiles-daemon
 # Clipboard
 wl-clipboard
 
-# File manager / removable media
-# Nautilus pulls gvfs and xdg-user-dirs through its dependencies.
+# File managers / removable media
+# Thunar is the daily file manager. Keep Nautilus for xdg-desktop-portal-gnome
+# (Niri screencasting) and as a fallback.
+thunar
+thunar-archive-plugin
 nautilus
+gvfs
 gvfs-mtp
 
 # AMD graphics + Steam
@@ -40,6 +44,8 @@ steam
 
 # Media / thumbnails / codecs
 noise-suppression-for-voice
+# Thunar uses Tumbler for previews (including video and PDF).
+tumbler
 ffmpegthumbnailer
 # Lightweight image viewer for the Russian keyboard shortcut.
 imv
@@ -123,6 +129,7 @@ okular
 # Used to rotate a single page within a PDF.
 pdfarranger
 poppler
+poppler-glib
 qpdf
 img2pdf
 imagemagick

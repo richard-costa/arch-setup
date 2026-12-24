@@ -151,13 +151,34 @@ See the [RetroArch guide](https://github.com/richard-costa/llm-wiki/blob/main/to
 |---|---|
 | `niri-portals.conf` | `~/.config/xdg-desktop-portal/niri-portals.conf` |
 | `gtk3-settings.ini` | `~/.config/gtk-3.0/settings.ini` |
+| `thunar.xml` | `~/.config/xfce4/xfconf/xfce-perchannel-xml/thunar.xml` |
+| `thunar-uca.xml` | `~/.config/Thunar/uca.xml` |
 | `noctalia-settings.toml` | `~/.local/state/noctalia/settings.toml` |
 | `qt6ct.conf` | `~/.config/qt6ct/qt6ct.conf` |
 | `fastfetch-config.jsonc` | `~/.config/fastfetch/config.jsonc` |
 
+### Thunar file manager
+
+Thunar is the default directory handler and opens `~/Documents` with `Mod+E`. Nautilus remains installed for the GNOME portal used by Niri screen sharing; D-Bus-based requests such as Firefox's Show in Folder may still open Nautilus. Yazi and the GTK file picker are unchanged.
+
+The Thunar preferences seed enables detailed list view with auto-expanding columns for long academic filenames. The custom action seed opens Kitty in the selected folder. Existing Thunar settings are preserved.
+
+Noctalia's built-in GTK 3 and community **Thunar** templates provide wallpaper-derived colors. Generated CSS and runtime settings remain owned by Noctalia. On an existing installation, enable **Thunar** in Noctalia Settings → Templates, keeping GTK 3 enabled. If an open Thunar window retains old colors, close and reopen it after file transfers finish; Noctalia does not forcibly restart the file manager.
+
+To migrate an existing installation, pull the repository changes, then run from the checkout before launching Thunar:
+
+```bash
+sudo pacman -Syu --needed thunar thunar-archive-plugin gvfs gvfs-mtp tumbler poppler-glib
+bash install/default-apps.sh
+bash install/dotfiles.sh
+niri validate
+```
+
+If you have already configured Thunar, use View → Detailed List and View → Configure Columns → Automatically expand columns as needed. Edit → Configure custom actions can set Open Terminal Here to `kitty --directory %f`.
+
 ### GTK file picker
 
-The Niri portal seed selects GTK for file/folder dialogs, avoiding a confirmed Nautilus crash when ChatGPT requests a project folder. Nautilus remains the file manager; other portal preferences are preserved in the seed. The GTK3 seed provides the dark base theme, and Niri has a window rule to avoid blur and outlines around GTK dialog margins. Noctalia still owns generated wallpaper-derived colors.
+The Niri portal seed selects GTK for file/folder dialogs, avoiding a confirmed Nautilus crash when ChatGPT requests a project folder. Other portal preferences are preserved in the seed. The GTK3 seed provides the dark base theme, and Niri has a window rule to avoid blur and outlines around GTK dialog margins. Noctalia still owns generated wallpaper-derived colors.
 
 On an existing session, after deploying the seeds (existing files are not overwritten), close open portal dialogs and run:
 

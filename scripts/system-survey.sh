@@ -97,7 +97,7 @@ pkg_version \
   upower power-profiles-daemon \
   mesa vulkan-radeon lib32-mesa lib32-vulkan-radeon \
   steam \
-  fish kitty firefox nautilus gvfs \
+  fish kitty firefox thunar thunar-archive-plugin nautilus gvfs tumbler poppler-glib \
   zram-generator snapper snap-pac \
   ufw firewalld \
   cachyos-settings ananicy-cpp

@@ -7,8 +7,8 @@ binds {
     // Applications
     Mod+Return hotkey-overlay-title="Open Terminal: Kitty" { spawn "kitty"; }
     Mod+B hotkey-overlay-title="Open Browser: Firefox" { spawn "firefox"; }
-    Mod+E hotkey-overlay-title="File Manager: Nautilus" {
-        spawn-sh "nautilus --new-window \"$HOME/Documents\"";
+    Mod+E hotkey-overlay-title="File Manager: Thunar" {
+        spawn-sh "thunar \"$HOME/Documents\"";
     }
 
     // Russian keyboard cheat sheet (independent of Alt+Shift layout switching).
