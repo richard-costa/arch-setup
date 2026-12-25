@@ -159,7 +159,7 @@ See the [RetroArch guide](https://github.com/richard-costa/llm-wiki/blob/main/to
 
 ### Thunar file manager
 
-Thunar is the default directory handler and opens `~/Documents` with `Mod+E`. Nautilus remains installed for the GNOME portal used by Niri screen sharing; D-Bus-based requests such as Firefox's Show in Folder may still open Nautilus. Yazi and the GTK file picker are unchanged.
+Thunar is the default directory handler and opens `~/Documents` with `Mod+E`. Nautilus remains installed for the GNOME portal used by Niri screen sharing. `install/default-apps.sh` also prefers Thunar for D-Bus `org.freedesktop.FileManager1` requests (including Firefox's Show in Folder) using a user-local copy of Thunar's packaged service. A pre-existing different user override is preserved with a warning. Yazi and the GTK file picker are unchanged.
 
 The Thunar preferences seed enables detailed list view with auto-expanding columns for long academic filenames. The custom action seed opens Kitty in the selected folder. Existing Thunar settings are preserved.
 
@@ -171,8 +171,10 @@ To migrate an existing installation, pull the repository changes, then run from 
 sudo pacman -Syu --needed thunar thunar-archive-plugin gvfs gvfs-mtp tumbler poppler-glib
 bash install/default-apps.sh
 bash install/dotfiles.sh
-niri validate
+niri validate && niri msg action load-config-file
 ```
+
+Log out and back in after finishing file operations to release any existing Nautilus D-Bus ownership. Confirm with `xdg-mime query default inode/directory`; after using Show in Folder, `busctl --user status org.freedesktop.FileManager1` should identify Thunar. Nautilus remains available as a fallback and may reclaim the D-Bus name if launched separately before Thunar.
 
 If you have already configured Thunar, use View → Detailed List and View → Configure Columns → Automatically expand columns as needed. Edit → Configure custom actions can set Open Terminal Here to `kitty --directory %f`.
 

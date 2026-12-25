@@ -70,8 +70,32 @@ else
     echo "warning: ONLYOFFICE desktop entry not found; skipping office defaults." >&2
 fi
 
+# Firefox and other apps use FileManager1 rather than the directory MIME
+# association for "Show in Folder". Prefer the packaged Thunar service at
+# user scope; do not change Nautilus's own service or any system portal.
+set_thunar_filemanager_service() {
+    local source="/usr/share/dbus-1/services/org.xfce.Thunar.FileManager1.service"
+    local destination="${XDG_DATA_HOME:-$HOME/.local/share}/dbus-1/services/org.freedesktop.FileManager1.service"
+
+    if [[ ! -r "$source" ]] || ! grep -Fxq 'Name=org.freedesktop.FileManager1' "$source"; then
+        echo "warning: Thunar FileManager1 service not found; skipping D-Bus default." >&2
+        return 0
+    fi
+
+    if [[ -e "$destination" || -L "$destination" ]]; then
+        if ! cmp -s -- "$source" "$destination"; then
+            echo "warning: Existing D-Bus file manager override at $destination differs; leaving it unchanged." >&2
+        fi
+        return 0
+    fi
+
+    install -Dm644 -- "$source" "$destination"
+    echo "Thunar selected for D-Bus FileManager1 requests (takes effect when the current owner releases the name)."
+}
+
 if desktop_exists thunar.desktop; then
     set_default thunar.desktop inode/directory
+    set_thunar_filemanager_service
 else
     echo "warning: Thunar desktop entry not found; leaving the directory default unchanged." >&2
 fi
